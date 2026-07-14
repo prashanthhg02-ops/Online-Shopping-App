@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Shopping Cart - ShopZone
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="logo">
+        Shop<span>Zone</span>
+    </div>
+
+    <nav>
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/cart">
+            Cart
+        </a>
+
+        {% if session.get('user_id') %}
+
+            <a href="/orders">
+                Orders
+            </a>
+
+            <a href="/logout">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="/login">
+                Login
+            </a>
+
+        {% endif %}
+
+    </nav>
+
+</header>
+
+
+<div class="page-container">
+
+    <h1 class="page-title">
+        Your Shopping Cart
+    </h1>
+
+
+    {% if cart_items %}
+
+
+    <div class="cart-layout">
+
+
+        <div class="cart-items">
+
+
+            {% for item in cart_items %}
+
+
+            <div class="cart-item">
+
+
+                <img
+                    src="{{ item.product['image'] }}"
+                    alt="{{ item.product['name'] }}"
+                >
+
+
+                <div class="cart-details">
+
+                    <h3>
+                        {{ item.product['name'] }}
+                    </h3>
+
+                    <p>
+                        {{ item.product['category'] }}
+                    </p>
+
+                    <div class="cart-price">
+
+                        ₹{{ item.product['price'] }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="quantity-control">
+
+                    <a
+                        href="/update_cart/{{ item.product['id'] }}/decrease"
+                    >
+                        −
+                    </a>
+
+                    <span>
+                        {{ item.quantity }}
+                    </span>
+
+                    <a
+                        href="/update_cart/{{ item.product['id'] }}/increase"
+                    >
+                        +
+                    </a>
+
+                </div>
+
+
+                <div class="subtotal">
+
+                    ₹{{ item.subtotal }}
+
+                </div>
+
+
+                <a
+                    href="/remove_from_cart/{{ item.product['id'] }}"
+                    class="remove-button"
+                >
+                    Remove
+                </a>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        <div class="order-summary">
+
+
+            <h2>
+                Order Summary
+            </h2>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <span>
+                    ₹{{ total }}
+                </span>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    Delivery
+                </span>
+
+                <span class="free">
+                    FREE
+                </span>
+
+            </div>
+
+
+            <hr>
+
+
+            <div class="summary-total">
+
+                <span>
+                    Total
+                </span>
+
+                <span>
+                    ₹{{ total }}
+                </span>
+
+            </div>
+
+
+            <a
+                href="/checkout"
+                class="checkout-button"
+            >
+                Proceed to Checkout
+            </a>
+
+
+            <a
+                href="/"
+                class="continue-button"
+            >
+                Continue Shopping
+            </a>
+
+
+        </div>
+
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="empty-cart">
+
+        <div class="empty-icon">
+            🛒
+        </div>
+
+        <h2>
+            Your cart is empty
+        </h2>
+
+        <p>
+            Add some products to your cart
+            and they will appear here.
+        </p>
+
+        <a
+            href="/"
+            class="primary-button"
+        >
+            Start Shopping
+        </a>
+
+    </div>
+
+
+    {% endif %}
+
+
+</div>
+
+
+</body>
+
+</html>

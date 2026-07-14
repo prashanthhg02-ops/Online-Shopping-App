@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Admin Dashboard
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body class="admin-body">
+
+
+<header class="admin-header">
+
+
+    <div class="logo">
+        Shop<span>Zone</span>
+        Admin
+    </div>
+
+
+    <nav>
+
+        <a href="/">
+            View Store
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </nav>
+
+
+</header>
+
+
+<div class="admin-container">
+
+
+    <h1>
+        Admin Dashboard
+    </h1>
+
+
+    <!-- STATISTICS -->
+
+
+    <div class="stats-grid">
+
+
+        <div class="stat-card">
+
+            <h3>
+                Total Products
+            </h3>
+
+            <div class="stat-number">
+                {{ products|length }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Total Orders
+            </h3>
+
+            <div class="stat-number">
+                {{ orders|length }}
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <h3>
+                Total Users
+            </h3>
+
+            <div class="stat-number">
+                {{ users|length }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ADD PRODUCT -->
+
+
+    <div class="admin-section">
+
+
+        <h2>
+            Add New Product
+        </h2>
+
+
+        <form
+            action="/admin/add_product"
+            method="POST"
+            class="product-form"
+        >
+
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Product Name"
+                required
+            >
+
+
+            <input
+                type="text"
+                name="category"
+                placeholder="Category"
+                required
+            >
+
+
+            <input
+                type="number"
+                name="price"
+                placeholder="Price"
+                required
+            >
+
+
+            <input
+                type="number"
+                name="stock"
+                placeholder="Stock"
+                required
+            >
+
+
+            <input
+                type="url"
+                name="image"
+                placeholder="Image URL"
+                required
+            >
+
+
+            <textarea
+                name="description"
+                placeholder="Product Description"
+                required
+            ></textarea>
+
+
+            <button type="submit">
+                Add Product
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+    <!-- PRODUCTS TABLE -->
+
+
+    <div class="admin-section">
+
+
+        <h2>
+            Manage Products
+        </h2>
+
+
+        <div class="table-responsive">
+
+
+            <table>
+
+
+                <thead>
+
+
+                    <tr>
+
+                        <th>
+                            ID
+                        </th>
+
+                        <th>
+                            Product
+                        </th>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Price
+                        </th>
+
+                        <th>
+                            Stock
+                        </th>
+
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for product in products %}
+
+
+                    <tr>
+
+
+                        <td>
+                            {{ product['id'] }}
+                        </td>
+
+
+                        <td>
+
+                            <div class="admin-product">
+
+                                <img
+                                    src="{{ product['image'] }}"
+                                    alt=""
+                                >
+
+                                {{ product['name'] }}
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+                            {{ product['category'] }}
+                        </td>
+
+
+                        <td>
+                            ₹{{ product['price'] }}
+                        </td>
+
+
+                        <td>
+                            {{ product['stock'] }}
+                        </td>
+
+
+                        <td>
+
+                            <a
+                                href="/admin/delete_product/{{ product['id'] }}"
+                                class="delete-button"
+                                onclick="
+                                    return confirm(
+                                        'Delete this product?'
+                                    )
+                                "
+                            >
+                                Delete
+                            </a>
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ORDERS -->
+
+
+    <div class="admin-section">
+
+
+        <h2>
+            Customer Orders
+        </h2>
+
+
+        <div class="table-responsive">
+
+
+            <table>
+
+
+                <thead>
+
+
+                    <tr>
+
+                        <th>
+                            Order ID
+                        </th>
+
+                        <th>
+                            Customer
+                        </th>
+
+                        <th>
+                            Total
+                        </th>
+
+                        <th>
+                            Payment
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                        <th>
+                            Update
+                        </th>
+
+                    </tr>
+
+
+                </thead>
+
+
+                <tbody>
+
+
+                    {% for order in orders %}
+
+
+                    <tr>
+
+
+                        <td>
+                            #{{ order['id'] }}
+                        </td>
+
+
+                        <td>
+                            {{ order['customer_name'] }}
+                        </td>
+
+
+                        <td>
+                            ₹{{ order['total'] }}
+                        </td>
+
+
+                        <td>
+                            {{ order['payment_method'] }}
+                        </td>
+
+
+                        <td>
+                            {{ order['status'] }}
+                        </td>
+
+
+                        <td>
+
+
+                            <form
+                                action="/admin/update_order/{{ order['id'] }}"
+                                method="POST"
+                                class="status-form"
+                            >
+
+
+                                <select name="status">
+
+                                    <option>
+                                        Order Placed
+                                    </option>
+
+                                    <option>
+                                        Processing
+                                    </option>
+
+                                    <option>
+                                        Shipped
+                                    </option>
+
+                                    <option>
+                                        Out for Delivery
+                                    </option>
+
+                                    <option>
+                                        Delivered
+                                    </option>
+
+                                    <option>
+                                        Cancelled
+                                    </option>
+
+                                </select>
+
+
+                                <button type="submit">
+                                    Update
+                                </button>
+
+
+                            </form>
+
+
+                        </td>
+
+
+                    </tr>
+
+
+                    {% endfor %}
+
+
+                </tbody>
+
+
+            </table>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

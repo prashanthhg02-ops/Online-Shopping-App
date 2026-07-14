@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Checkout - ShopZone
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<header class="navbar">
+
+    <div class="logo">
+        Shop<span>Zone</span>
+    </div>
+
+    <nav>
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/cart">
+            Cart
+        </a>
+
+        <a href="/orders">
+            Orders
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="page-container">
+
+
+    <h1 class="page-title">
+        Checkout
+    </h1>
+
+
+    <div class="checkout-layout">
+
+
+        <form
+            method="POST"
+            class="checkout-form"
+        >
+
+
+            <h2>
+                Delivery Information
+            </h2>
+
+
+            <div class="form-group">
+
+                <label>
+                    Full Name
+                </label>
+
+                <input
+                    type="text"
+                    name="customer_name"
+                    value="{{ session.get('user_name') }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="Enter phone number"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Complete Address
+                </label>
+
+                <textarea
+                    name="address"
+                    placeholder="House number, street, area"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label>
+                        City
+                    </label>
+
+                    <input
+                        type="text"
+                        name="city"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        PIN Code
+                    </label>
+
+                    <input
+                        type="text"
+                        name="pincode"
+                        required
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <h2>
+                Payment Method
+            </h2>
+
+
+            <div class="payment-options">
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="Cash on Delivery"
+                        checked
+                    >
+
+                    <span>
+                        💵 Cash on Delivery
+                    </span>
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="UPI"
+                    >
+
+                    <span>
+                        📱 UPI Payment
+                    </span>
+
+                </label>
+
+
+                <label class="payment-option">
+
+                    <input
+                        type="radio"
+                        name="payment_method"
+                        value="Card"
+                    >
+
+                    <span>
+                        💳 Credit / Debit Card
+                    </span>
+
+                </label>
+
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="place-order-button"
+            >
+                Place Order - ₹{{ total }}
+            </button>
+
+
+        </form>
+
+
+        <div class="checkout-summary">
+
+
+            <h2>
+                Your Order
+            </h2>
+
+
+            {% for item in cart_items %}
+
+
+            <div class="checkout-item">
+
+
+                <img
+                    src="{{ item.product['image'] }}"
+                    alt=""
+                >
+
+
+                <div>
+
+                    <h4>
+                        {{ item.product['name'] }}
+                    </h4>
+
+                    <p>
+                        Qty: {{ item.quantity }}
+                    </p>
+
+                </div>
+
+
+                <strong>
+                    ₹{{ item.subtotal }}
+                </strong>
+
+
+            </div>
+
+
+            {% endfor %}
+
+
+            <div class="checkout-total">
+
+                <span>
+                    Total Amount
+                </span>
+
+                <span>
+                    ₹{{ total }}
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
